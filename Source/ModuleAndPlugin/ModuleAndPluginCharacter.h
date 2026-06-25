@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
+#include "Test/TestActor.h"
 #include "ModuleAndPluginCharacter.generated.h"
 
 class USpringArmComponent;
@@ -47,6 +48,11 @@ class AModuleAndPluginCharacter : public ACharacter
 public:
 	AModuleAndPluginCharacter();
 	
+	UPROPERTY(EditDefaultsOnly, Category = "Spawn")
+	TSubclassOf<ATestActor> TestActorClass;
+	
+	UFUNCTION(BlueprintCallable, Category = "Spawn")
+	void SpawnTestActor();
 
 protected:
 
@@ -56,6 +62,7 @@ protected:
 	/** Called for looking input */
 	void Look(const FInputActionValue& Value);
 			
+	virtual void BeginPlay() override;
 
 protected:
 

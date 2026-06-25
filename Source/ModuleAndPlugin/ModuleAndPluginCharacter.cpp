@@ -92,6 +92,30 @@ void AModuleAndPluginCharacter::SetupPlayerInputComponent(UInputComponent* Playe
 	}
 }
 
+void AModuleAndPluginCharacter::SpawnTestActor()
+{
+	if (TestActorClass)
+	{
+		FVector SpawnLocation = GetActorLocation() + GetActorForwardVector() * 200.0f;
+		FRotator SpawnRotation = GetActorRotation();
+		
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.Owner = this;
+		SpawnParams.Instigator = GetInstigator();
+		
+		ATestActor* NewActor = GetWorld()->SpawnActor<ATestActor>(TestActorClass, SpawnLocation, SpawnRotation, SpawnParams);
+
+		if (NewActor)
+		{
+			// 스폰 성공 시 추가 로직 작성
+		}
+	}
+	else
+	{
+		UE_LOG(LogTemp, Error, TEXT("TestActorClass is NULL"));
+	}
+}
+
 void AModuleAndPluginCharacter::Move(const FInputActionValue& Value)
 {
 	// input is a Vector2D
@@ -126,4 +150,13 @@ void AModuleAndPluginCharacter::Look(const FInputActionValue& Value)
 		AddControllerYawInput(LookAxisVector.X);
 		AddControllerPitchInput(LookAxisVector.Y);
 	}
+}
+
+void AModuleAndPluginCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+	
+	UE_LOG(LogTemp, Warning, TEXT("Character BeginPlay Called"));
+	
+	SpawnTestActor();
 }
